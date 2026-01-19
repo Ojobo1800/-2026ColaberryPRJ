@@ -1,0 +1,14 @@
+credentials.json
+token.json
+Dt4xcvfg123
+
+.env
+.vscode/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+googleSheetsCredentials.json
+googleSheetsToken.json
+
+emailCategories/

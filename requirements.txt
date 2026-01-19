@@ -1,0 +1,10 @@
+fastapi
+google-api-python-client
+gspread
+openai
+pytest
+pytest-asyncio
+pydantic
+uvicorn
+sqlalchemy
+pyodbc
