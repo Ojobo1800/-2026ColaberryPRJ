@@ -10,19 +10,21 @@ from app.pipelines.process_unread_emails_pipeline import process_unread_emails
 
 async def scheduled_task():
     """An asynchronous task that runs on a schedule."""
-    print(f"Tick! The async time is {datetime.now()}")    
+    print(f"Tick! The async time is {datetime.now()}")
+
     process_classified_email_pipeline = ProcessClassifiedEmailPipeline(
         os.getenv("GOOGLE_TEST_SHEET_ID"),
     )
     await process_unread_emails(process_classified_email_pipeline.process_classified_email)
+
     print("...Task complete")
 
 async def main():
     # Create an AsyncIOScheduler instance
     scheduler = AsyncIOScheduler()
     
-    # Schedule the async function to run every 3 seconds
-    scheduler.add_job(scheduled_task, 'interval', seconds=3)
+    # Schedule the async function to run every 30 seconds
+    scheduler.add_job(scheduled_task, 'interval', seconds=30)
     
     # Schedule the async function at 6 am daily
     #trigger = CronTrigger(hour=6, minute=0, second=0)
