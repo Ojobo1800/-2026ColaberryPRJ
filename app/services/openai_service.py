@@ -22,7 +22,7 @@ class OpenAIService:
         "Other"  
     ]
 
-    def __init__(self, api_key=self._get_openai_api_key()):
+    def __init__(self, api_key=os):
         self.client = openai.OpenAI(api_key=self._get_openai_api_key())
 
     def is_recruitment_category(self, email_classfication):
